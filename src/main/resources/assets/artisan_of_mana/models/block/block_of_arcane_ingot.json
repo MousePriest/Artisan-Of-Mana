@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "artisan_of_mana:block/arcane_ingot_block"
+  }
+}

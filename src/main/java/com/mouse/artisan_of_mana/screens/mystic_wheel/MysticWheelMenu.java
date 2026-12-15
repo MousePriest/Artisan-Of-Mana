@@ -17,18 +17,21 @@ import static com.mouse.artisan_of_mana.block.mystic_wheel.MysticWheelBlockEntit
 
 public class MysticWheelMenu extends AbstractContainerMenu {
 
-    private static final int MAIN_1_X = 68, MAIN_1_Y = 36;
-    private static final int MAIN_2_X = 92, MAIN_2_Y = 36;
-    private static final int MAIN_3_X = 80, MAIN_3_Y = 58;
-    private static final int FUEL_X = 28, FUEL_Y = 97;
-    private static final int OUTPUT_X = 80, OUTPUT_Y = 98;
-    private static final int ARTIFACT_X = 133, ARTIFACT_Y = 98;
+    private static final int NORTH_X = 68, NORTH_Y = 36;
+    private static final int NORTH_EAST_X = 92, NORTH_EAST_Y = 36;
+    private static final int EAST_X = 80, EAST_Y = 58;
+    private static final int SOUTH_EAST_X = 28, SOUTH_EAST_Y = 97;
+    private static final int SOUTH_X = 80, SOUTH_Y = 98;
+    private static final int SOUTH_WEST_X = 133, SOUTH_WEST_Y = 98;
+    private static final int WEST_X = 133, WEST_Y = 98;
+    private static final int NORTH_WEST_X = 133, NORTH_WEST_Y = 98;
+    private static final int OUTPUT_X = 133, OUTPUT_Y = 98;
 
     private static final int INV_X = 8, INV_Y = 140;
     private static final int HOTBAR_X = 8, HOTBAR_Y = 198;
 
     private static final int PLAYER_SLOT_COUNT = 36;
-    private static final int FORGE_FIRST_SLOT = 36;
+    private static final int WHEEL_FIRST_SLOT = 36;
 
     public final MysticWheelBlockEntity blockEntity;
     private final Level level;
@@ -48,12 +51,15 @@ public class MysticWheelMenu extends AbstractContainerMenu {
         addPlayerHotbar(inv);
 
         var handler = this.blockEntity.getItems();
-        addSlot(new SlotItemHandler(handler, SLOT_MAIN_1, MAIN_1_X, MAIN_1_Y));
-        addSlot(new SlotItemHandler(handler, SLOT_MAIN_2, MAIN_2_X, MAIN_2_Y));
-        addSlot(new SlotItemHandler(handler, SLOT_MAIN_3, MAIN_3_X, MAIN_3_Y));
-        addSlot(new SlotItemHandler(handler, SLOT_FUEL, FUEL_X, FUEL_Y));
-        addSlot(new SlotItemHandler(handler, SLOT_ARTIFACT, ARTIFACT_X, ARTIFACT_Y));
-        addSlot(new SlotItemHandler(handler, SLOT_OUTPUT, OUTPUT_X, OUTPUT_Y) {
+        addSlot(new SlotItemHandler(handler, NORTH, NORTH_X, NORTH_Y));
+        addSlot(new SlotItemHandler(handler, NORTH_EAST, NORTH_EAST_X, NORTH_EAST_Y));
+        addSlot(new SlotItemHandler(handler, EAST, EAST_X, EAST_Y));
+        addSlot(new SlotItemHandler(handler, SOUTH_EAST, SOUTH_EAST_X, SOUTH_EAST_Y));
+        addSlot(new SlotItemHandler(handler, SOUTH, SOUTH_X, SOUTH_Y));
+        addSlot(new SlotItemHandler(handler, SOUTH_WEST, SOUTH_WEST_X, SOUTH_WEST_Y));
+        addSlot(new SlotItemHandler(handler, WEST, WEST_X, WEST_Y));
+        addSlot(new SlotItemHandler(handler, NORTH_WEST, NORTH_WEST_X, NORTH_WEST_Y));
+        addSlot(new SlotItemHandler(handler, OUTPUT, OUTPUT_X, OUTPUT_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -89,16 +95,6 @@ public class MysticWheelMenu extends AbstractContainerMenu {
         return Math.min(1f, (float) getProgress() / getMaxProgress());
     }
 
-    public float getFuelFraction() {
-        int duration = data.get(3);
-        if (duration <= 0) return 0f;
-        return Math.min(1f, (float) data.get(2) / duration);
-    }
-
-    public boolean isBurning() {
-        return data.get(2) > 0;
-    }
-
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot source = this.slots.get(index);
@@ -108,7 +104,7 @@ public class MysticWheelMenu extends AbstractContainerMenu {
         ItemStack original = stack.copy();
 
         if (index < PLAYER_SLOT_COUNT) {
-            if (!moveIntoForge(stack)) return ItemStack.EMPTY;
+            if (!moveIntoWheel(stack)) return ItemStack.EMPTY;
         } else {
             if (!moveItemStackTo(stack, 0, PLAYER_SLOT_COUNT, true)) return ItemStack.EMPTY;
         }
@@ -122,17 +118,10 @@ public class MysticWheelMenu extends AbstractContainerMenu {
         return original;
     }
 
-    private boolean moveIntoForge(ItemStack stack) {
-        if (stack.is(ARTIFACTS)) {
-            return moveItemStackTo(stack, FORGE_FIRST_SLOT + SLOT_ARTIFACT, FORGE_FIRST_SLOT + SLOT_ARTIFACT + 1, false);
+        private boolean moveIntoWheel(ItemStack stack) {
+            return moveItemStackTo(stack, WHEEL_FIRST_SLOT + NORTH, WHEEL_FIRST_SLOT + NORTH_WEST + 1, false);
         }
-        if (MysticWheelBlockEntity.isFuel(stack)) {
-            if (moveItemStackTo(stack, FORGE_FIRST_SLOT + SLOT_FUEL, FORGE_FIRST_SLOT + SLOT_FUEL + 1, false)) {
-                return true;
-            }
-        }
-        return moveItemStackTo(stack, FORGE_FIRST_SLOT + SLOT_MAIN_1, FORGE_FIRST_SLOT + SLOT_MAIN_3 + 1, false);
-    }
+
 
     @Override
     public boolean stillValid(Player player) {

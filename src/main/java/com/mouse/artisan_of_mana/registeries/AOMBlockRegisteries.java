@@ -19,12 +19,12 @@ public class AOMBlockRegisteries {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(ArtisanOfMana.MODID);
 
-    public static final DeferredBlock<Block> MITHRIL_BLOCK = registerBlock("mithril_block",
+    public static final DeferredBlock<Block> BLOCK_OF_ARCANE_INGOT = registerBlock("block_of_arcane_ingot",
             () -> new Block(BlockBehaviour
                     .Properties.of()
-                    .mapColor(MapColor.COLOR_GRAY)
+                    .mapColor(MapColor.COLOR_PINK)
                     .requiresCorrectToolForDrops()
-                    .strength(7.0F, 8.0F)
+                    .strength(5.0F, 6.0F)
                     .sound(SoundType.METAL)));
 
     public static final DeferredBlock<Block> ARCANE_CANDLE = registerBlock("arcane_candle",
@@ -43,6 +43,14 @@ public class AOMBlockRegisteries {
                     .noOcclusion()
                     .pushReaction(PushReaction.BLOCK)
             ));
+
+    public static final DeferredBlock<Block> STELLAR_JAR = registerBlock("stellar_jar",
+            () -> new Block(BlockBehaviour
+                    .Properties.of()
+                    .mapColor(MapColor.COLOR_PINK)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0F, 6.0F)
+                    .sound(SoundType.METAL)));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);

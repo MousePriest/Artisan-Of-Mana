@@ -26,7 +26,7 @@ public record MysticWheelRecipe (
         float experience
 ) implements Recipe<MysticWheelRecipe.Input> {
 
-    public static final int MAX_INGREDIENTS = 3;
+    public static final int MAX_INGREDIENTS = 8;
     public static final int DEFAULT_SMELT_TIME = 200;
     public static final float DEFAULT_EXPERIENCE = 0.0f;
 
@@ -141,7 +141,7 @@ public record MysticWheelRecipe (
 
     @Override
     public boolean canCraftInDimensions(int width, int height) {
-        return false;
+        return true;
     }
 
     @Override

@@ -9,12 +9,12 @@ import net.minecraft.world.entity.player.Inventory;
 public class MysticWheelScreen extends AbstractContainerScreen<MysticWheelMenu> {
 
     private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("artisan_of_mana", "textures/gui/mystic_wheel_gui.png");
+            ResourceLocation.fromNamespaceAndPath("artisan_of_mana", "textures/gui/mystic_wheel.png");
 
     private static final int TEX = 256;
 
     // ---- overlay sprites
-    private static final int FUEL_U = 179, FUEL_V = 3;
+    /*private static final int FUEL_U = 179, FUEL_V = 3;
     private static final int FUEL_W = 13, FUEL_H = 55;
     private static final int FUEL_X = 28, FUEL_Y = 28;
 
@@ -23,7 +23,7 @@ public class MysticWheelScreen extends AbstractContainerScreen<MysticWheelMenu> 
 
     private static final int PROG_U = 196, PROG_V = 2;
     private static final int PROG_W = 56, PROG_H = 123;
-    private static final int PROG_X = 60, PROG_Y = 2;
+    private static final int PROG_X = 60, PROG_Y = 2;*/
 
     private enum Fill { UP, DOWN, LEFT, RIGHT }
 
@@ -40,14 +40,8 @@ public class MysticWheelScreen extends AbstractContainerScreen<MysticWheelMenu> 
         guiGraphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0,
                 this.imageWidth, this.imageHeight, TEX, TEX);
 
-        blitPartial(guiGraphics, FUEL_U, FUEL_V, FUEL_X, FUEL_Y, FUEL_W, FUEL_H,
-                menu.getFuelFraction(), Fill.UP);
-
-        blitPartial(guiGraphics, FUEL_U, FUEL_V, FUEL_RIGHT_X, FUEL_RIGHT_Y, FUEL_W, FUEL_H,
-                menu.getFuelFraction(), Fill.UP);
-
-        blitPartial(guiGraphics, PROG_U, PROG_V, PROG_X, PROG_Y, PROG_W, PROG_H,
-                menu.getProgressFraction(), Fill.DOWN);
+        //blitPartial(guiGraphics, PROG_U, PROG_V, PROG_X, PROG_Y, PROG_W, PROG_H,
+        //        menu.getProgressFraction(), Fill.DOWN);
     }
 
     private void blitPartial(GuiGraphics guiGraphics, int u, int v, int x, int y,
